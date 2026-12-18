@@ -1,0 +1,39 @@
+{
+  // Total deadline for root lookup, concurrency wait, and RPM wait.
+  // Copy this file to ~/.config/opencode/opencode-provider-rate-limit.json
+  // (the plugin creates it with a default NVIDIA rule on first run).
+  "queueTimeoutMs": 240000,
+
+  // One rule per provider. Add another provider by copying a block below and
+  // changing "providerID". Rules are matched by provider ID, so the order of
+  // the blocks does not matter and each provider may appear only once.
+  "rules": [
+    {
+      // NVIDIA's public free-tier limit is 40 RPM. Keep a small margin when the
+      // same API key may also be used outside OpenCode.
+      "providerID": "nvidia",
+      // 1 = enforce this rule, 0 = bypass it entirely.
+      "enabled": 1,
+      // Rolling 60 second limit. 0 means unlimited.
+      "requestsPerMinute": 38,
+      // Concurrent requests. 0 means unlimited.
+      "maxConcurrent": 8,
+      // "root-session": one pool per root session (children included).
+      // "provider": one pool shared by the whole OpenCode process.
+      "concurrencyScope": "root-session",
+      // Count child agents in the root session pool.
+      "includeSubagents": true
+    },
+    {
+      // Use 1 while the Zhipu account is subject to the free-account
+      // concurrency limit. Set it to 0 after upgrading to a paid plan.
+      "providerID": "zai",
+      "enabled": 1,
+      // 0 disables the RPM dimension while leaving concurrency enabled.
+      "requestsPerMinute": 0,
+      "maxConcurrent": 1,
+      // Shared by every request matching this rule in this server process.
+      "concurrencyScope": "provider"
+    }
+  ]
+}

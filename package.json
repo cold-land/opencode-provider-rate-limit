@@ -1,0 +1,50 @@
+{
+  "name": "opencode-provider-rate-limit",
+  "version": "1.0.0",
+  "description": "OpenCode V2 plugin that applies configurable RPM and concurrency limits to provider rules.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "DEVELOPING.md",
+    "LICENSE",
+    "opencode-provider-rate-limit.example.jsonc"
+  ],
+  "scripts": {
+    "test": "bun test",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "bun run typecheck && bun test"
+  },
+  "peerDependencies": {
+    "@opencode/plugin": "2.5.1"
+  },
+  "devDependencies": {
+    "@opencode/plugin": "2.5.1",
+    "@types/bun": "^1.3.0",
+    "typescript": "^5.9.3"
+  },
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "rate-limit",
+    "provider",
+    "rpm",
+    "concurrency"
+  ],
+  "author": "Shaowei <ccshaowei@gmail.com>",
+  "license": "MIT",
+  "homepage": "https://github.com/cold-land/opencode-provider-rate-limit#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cold-land/opencode-provider-rate-limit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/cold-land/opencode-provider-rate-limit/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
